@@ -22,7 +22,3 @@ Os RPCs `ibc_info`, `ibc_header`, `ibc_query`, `ibc_packets`, `ibc_tx` e `anoncr
 
 O GitHub Actions compila e testa a imagem em cada push para `main`. O Detran baixa `ghcr.io/brunolima2696/rippled-module:main`. A publicação também gera uma tag com o SHA completo do commit.
 
-```bash
-docker run --rm --entrypoint /usr/local/bin/xrpld \
-  ghcr.io/brunolima2696/rippled-module:main --unittest=IBC,AnonCreds,DID
-```
