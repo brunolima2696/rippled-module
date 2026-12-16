@@ -1,0 +1,50 @@
+name: Build and publish Detran XRP Ledger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: detran-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space for the C++ build
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - name: Build and test
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker build --file docker/Dockerfile --platform linux/amd64 \
+            --build-arg BUILD_TYPE=Release \
+            --build-arg BUILD_JOBS=3 \
+            --build-arg TEST_SUITES=IBC,AnonCreds,DID \
+            --build-arg "VCS_REF=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.title=rippled-module" \
+            --tag "${image}:${GITHUB_SHA}" \
+            --tag "${image}:main" .
+
+      - name: Publish to GHCR
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "${image}:${GITHUB_SHA}"
+          docker push "${image}:main"
