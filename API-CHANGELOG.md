@@ -1,5 +1,28 @@
 # API Changelog
 
+## Unreleased
+
+### Additions
+
+- `ibc_packets` accepts `received: true` to list received packets with or
+  without an acknowledgement. `AnonCredsPublish` can confirm emission on
+  the `emissao` port atomically with the corresponding CRLV revocation.
+
+- `anoncreds_get` reads public artifacts from a validated ledger by `issuer`,
+  `kind` (`schema`, `credential_definition`, `revocation_definition`,
+  `revocation_status`, or `issuer`) and `id` (omitted for `issuer`).
+  For revocation status, omit `version` for the latest, specify a positive
+  `version`, or use an inclusive Unix `timestamp`. Updates are ordered by
+  version, including when they share a parent ledger close time.
+  `ledger_entry` also accepts an `anoncreds_record` hexadecimal index.
+
+- `ledger_entry` accepts `ibc_state` with the hexadecimal index of an IBC state entry.
+
+- Private Detran IBC RPCs: `ibc_info`, `ibc_header`, `ibc_query`,
+  `ibc_packets` and `ibc_tx`. Queries use validated ledger snapshots;
+  headers expose actual cached validation signatures and queries expose
+  SHAMap membership/non-membership witnesses for native IBC state entries.
+
 This changelog is intended to list all updates to the [public API methods](https://xrpl.org/public-api-methods.html).
 
 For info about how [API versioning](https://xrpl.org/request-formatting.html#api-versioning) works, including examples, please view the [XLS-22d spec](https://github.com/XRPLF/XRPL-Standards/discussions/54). For details about the implementation of API versioning, view the [implementation PR](https://github.com/XRPLF/rippled/pull/3155). API versioning ensures existing integrations and users continue to receive existing behavior, while those that request a higher API version will experience new behavior.

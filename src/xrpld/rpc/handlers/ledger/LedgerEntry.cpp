@@ -97,6 +97,22 @@ parseIndex(json::Value const& params, json::StaticString const fieldName, unsign
 }
 
 static std::expected<uint256, json::Value>
+parseAnonCredsRecord(
+    json::Value const& params, json::StaticString const fieldName, unsigned)
+{
+    return parseObjectID(params, fieldName, "hex string");
+}
+
+static std::expected<uint256, json::Value>
+parseIBCState(
+    json::Value const& params,
+    json::StaticString const fieldName,
+    [[maybe_unused]] unsigned const apiVersion)
+{
+    return parseObjectID(params, fieldName, "hex string");
+}
+
+static std::expected<uint256, json::Value>
 parseAccountRoot(
     json::Value const& params,
     json::StaticString const fieldName,

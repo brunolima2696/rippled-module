@@ -319,6 +319,11 @@ public:
     std::optional<std::vector<Blob>>
     getProofPath(uint256 const& key) const;
 
+    // Root-to-terminal prefixed nodes. Unlike getProofPath, includes the
+    // authenticated empty branch or different terminal leaf for absence.
+    [[nodiscard]] std::vector<Blob>
+    getQueryProof(uint256 const& key) const;
+
     /**
      * Verify the proof path
      * @param rootHash  root hash of the map

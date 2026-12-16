@@ -5,6 +5,12 @@
 #include <xrpl/json/json_value.h>
 
 namespace xrpl {
+json::Value doIBCInfo(rpc::JsonContext&);
+json::Value doAnonCredsGet(rpc::JsonContext&);
+json::Value doIBCHeader(rpc::JsonContext&);
+json::Value doIBCQuery(rpc::JsonContext&);
+json::Value doIBCPackets(rpc::JsonContext&);
+json::Value doIBCTx(rpc::JsonContext&);
 
 json::Value
 doAccountCurrencies(rpc::JsonContext&);

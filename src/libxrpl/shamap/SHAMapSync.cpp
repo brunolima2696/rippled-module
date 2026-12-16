@@ -18,6 +18,8 @@
 
 #include <boost/smart_ptr/intrusive_ptr.hpp>
 
+#include <algorithm>
+
 #include <cstdint>
 #include <exception>
 #include <functional>
@@ -821,6 +823,27 @@ SHAMap::getProofPath(uint256 const& key) const
 
     JLOG(journal_.debug()) << "getPath for key " << key << ", path length " << path.size();
     return path;
+}
+
+std::vector<Blob>
+SHAMap::getQueryProof(uint256 const& key) const
+{
+    SharedPtrNodeStack stack;
+    walkTowardsKey(key, &stack);
+    std::vector<Blob> nodes;
+    while (!stack.empty())
+    {
+        auto const& node = stack.top().first;
+        if (node)
+        {
+            Serializer s;
+            node->serializeWithPrefix(s);
+            nodes.push_back(std::move(s.modData()));
+        }
+        stack.pop();
+    }
+    std::reverse(nodes.begin(), nodes.end());
+    return nodes;
 }
 
 bool

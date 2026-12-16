@@ -19,6 +19,17 @@
  * You are welcome to fill them with new object types.
  */
 
+/** Authenticated IBC store entry for the private Detran network. */
+LEDGER_ENTRY(ltIBC_STATE, 0x4942, IBCState, ibc_state, ({
+    {sfAccount,             SoeRequired},
+    {sfOwnerNode,           SoeRequired},
+    {sfIBCPrefix,           SoeRequired},
+    {sfIBCPath,             SoeRequired},
+    {sfIBCValue,            SoeRequired},
+    {sfPreviousTxnID,       SoeRequired},
+    {sfPreviousTxnLgrSeq,   SoeRequired},
+}))
+
 /** A ledger object which identifies an offer to buy or sell an NFT.
 
     \sa keylet::nftokenOffer
@@ -652,6 +663,20 @@ LEDGER_ENTRY(ltSPONSORSHIP, 0x0090, Sponsorship, sponsorship, ({
     {sfRemainingOwnerCount,  SoeDefault},
     {sfOwnerNode,            SoeRequired},
     {sfSponseeNode,          SoeRequired},
+}))
+
+/** Public AnonCreds artifact, revocation version, or issuer authorization. */
+LEDGER_ENTRY(ltANON_CREDS_RECORD, 0x4143, AnonCredsRecord, anoncreds_record, ({
+    {sfAccount,             SoeRequired},
+    {sfOwnerNode,           SoeRequired},
+    {sfAnonCredsKind,        SoeRequired},
+    {sfAnonCredsID,          SoeRequired},
+    {sfAnonCredsData,        SoeRequired},
+    {sfAnonCredsVersion,     SoeRequired},
+    {sfAnonCredsLatest,      SoeOptional},
+    {sfCloseTime,            SoeRequired},
+    {sfPreviousTxnID,       SoeRequired},
+    {sfPreviousTxnLgrSeq,   SoeRequired},
 }))
 
 #undef EXPAND

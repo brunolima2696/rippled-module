@@ -42,6 +42,27 @@
  * `#define UNWRAP(...) __VA_ARGS__` and write `TxSettings UNWRAP settings`.
  */
 
+// Experimental private-network IBC transport. Never encode as Payment/Memo.
+#if TRANSACTION_INCLUDE
+#   include <xrpl/tx/transactors/ibc/IBCMessage.h>
+#endif
+TRANSACTION(ttIBC_MESSAGE, 11000, IBCMessage,
+    ({.amendment = featureDetranIBC}), ({
+    {sfIBCMessage, SoeRequired},
+}))
+
+#if TRANSACTION_INCLUDE
+#   include <xrpl/tx/transactors/anoncreds/AnonCredsPublish.h>
+#endif
+TRANSACTION(ttANON_CREDS_PUBLISH, 11001, AnonCredsPublish,
+    ({.amendment = featureDetranAnonCreds}), ({
+    {sfAnonCredsKind,    SoeRequired},
+    {sfAnonCredsID,      SoeRequired},
+    {sfAnonCredsData,    SoeOptional},
+    {sfAnonCredsVersion, SoeOptional},
+    {sfAnonCredsEmission, SoeOptional},
+}))
+
 /** This transaction type executes a payment. */
 #if TRANSACTION_INCLUDE
 #   include <xrpl/tx/transactors/payment/Payment.h>

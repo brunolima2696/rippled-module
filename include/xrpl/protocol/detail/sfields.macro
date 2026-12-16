@@ -7,6 +7,18 @@
 
 
 // untyped
+// Private-network IBC extension; append-only IDs within the VL family.
+TYPED_SFIELD(sfIBCPrefix,                VL,       240)
+TYPED_SFIELD(sfIBCPath,                  VL,       241)
+TYPED_SFIELD(sfIBCValue,                 VL,       242)
+TYPED_SFIELD(sfIBCMessage,               VL,       243)
+TYPED_SFIELD(sfAnonCredsID,              VL,       244)
+TYPED_SFIELD(sfAnonCredsData,            VL,       245)
+TYPED_SFIELD(sfAnonCredsKind,            UINT8,    240)
+TYPED_SFIELD(sfAnonCredsVersion,         UINT32,   240)
+TYPED_SFIELD(sfAnonCredsLatest,          UINT32,   241)
+TYPED_SFIELD(sfAnonCredsEmission,        VL,       246)
+
 UNTYPED_SFIELD(sfLedgerEntry,            LEDGERENTRY, 257)
 UNTYPED_SFIELD(sfTransaction,            TRANSACTION, 257)
 UNTYPED_SFIELD(sfValidation,             VALIDATION,  257)
